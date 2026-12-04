@@ -1,0 +1,10 @@
+import argparse,json,pathlib,cv2,numpy as np
+p=argparse.ArgumentParser(); p.add_argument('image'); p.add_argument('corners'); p.add_argument('output'); a=p.parse_args()
+src=pathlib.Path(a.image).resolve(); dst=pathlib.Path(a.output).resolve()
+if src==dst or dst.exists(): p.error('output must be new')
+im=cv2.imread(str(src)); c=json.loads(pathlib.Path(a.corners).read_text()); pts=np.array(c['corners'],np.float32); w,h=int(c['width']),int(c['height'])
+if im is None or pts.shape!=(4,2) or not np.isfinite(pts).all() or not 2<=w<=7680 or not 2<=h<=7680: p.error('invalid image, corners or dimensions')
+if np.any(pts<0) or np.any(pts[:,0]>=im.shape[1]) or np.any(pts[:,1]>=im.shape[0]) or not cv2.isContourConvex(pts) or cv2.contourArea(pts)<100: p.error('corners must be a valid convex quadrilateral inside image')
+H=cv2.getPerspectiveTransform(pts,np.array([[0,0],[w-1,0],[w-1,h-1],[0,h-1]],np.float32)); result=cv2.warpPerspective(im,H,(w,h),flags=cv2.INTER_CUBIC); dst.parent.mkdir(parents=True,exist_ok=True)
+if not cv2.imwrite(str(dst),result): raise RuntimeError('write failed')
+print(dst)

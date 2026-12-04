@@ -1,0 +1,23 @@
+{
+  "corners": [
+    [
+      30,
+      90
+    ],
+    [
+      480,
+      110
+    ],
+    [
+      470,
+      370
+    ],
+    [
+      20,
+      350
+    ]
+  ],
+  "width": 1280,
+  "height": 720,
+  "note": "Example coordinates only; replace with measured points."
+}

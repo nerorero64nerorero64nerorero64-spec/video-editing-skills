@@ -1,0 +1,33 @@
+{
+  "loudness_target_lufs": -14,
+  "true_peak_dbtp": -1,
+  "ducking": {
+    "depth_db": [
+      6,
+      12
+    ],
+    "attack_ms": [
+      30,
+      80
+    ],
+    "release_ms": [
+      250,
+      700
+    ]
+  },
+  "voice_chain": [
+    "highpass 80Hz",
+    "afftdn nr=12",
+    "eq -3dB@300Hz",
+    "eq +3dB@4kHz",
+    "deesser",
+    "compressor 3:1"
+  ],
+  "sfx_map": {
+    "transition": "whoosh",
+    "text_pop": "pop",
+    "reveal_before": "riser",
+    "reveal": "hit"
+  },
+  "sfx_files": "05_audio/sfx (مصنوعة بـffmpeg، بدون حقوق)"
+}

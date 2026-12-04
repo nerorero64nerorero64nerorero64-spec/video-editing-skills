@@ -1,0 +1,67 @@
+[
+  {
+    "name": "hard_cut",
+    "use": "الافتراضي",
+    "capcut": "Split",
+    "sfx": null
+  },
+  {
+    "name": "flash_white",
+    "ffmpeg_xfade": "fadewhite",
+    "remotion": "FlashTransition",
+    "duration_s": 0.4,
+    "sfx": "whoosh",
+    "status": "tested"
+  },
+  {
+    "name": "crossfade",
+    "ffmpeg_xfade": "fade",
+    "duration_s": 0.5,
+    "status": "tested"
+  },
+  {
+    "name": "whip_slide",
+    "ffmpeg_xfade": "slideleft",
+    "remotion": "WhipIn/WhipOut",
+    "duration_s": 0.25,
+    "sfx": "whoosh",
+    "status": "tested"
+  },
+  {
+    "name": "circle_open",
+    "ffmpeg_xfade": "circleopen",
+    "duration_s": 0.5,
+    "status": "tested"
+  },
+  {
+    "name": "glitch",
+    "remotion": "Glitch",
+    "frames": 8,
+    "status": "tested"
+  },
+  {
+    "name": "zoom_punch",
+    "ffmpeg": "scale eval=frame + crop",
+    "remotion": "ZoomPunch",
+    "status": "tested"
+  },
+  {
+    "name": "j_cut",
+    "ffmpeg": "adelay audio lead 0.7s",
+    "status": "tested"
+  },
+  {
+    "name": "l_cut",
+    "ffmpeg": "audio tail 0.7s",
+    "status": "tested"
+  },
+  {
+    "name": "match_cut",
+    "status": "not_built",
+    "note": "يحتاج لقطات حقيقية متشابهة الشكل"
+  },
+  {
+    "name": "mask_reveal",
+    "status": "not_built"
+  }
+]

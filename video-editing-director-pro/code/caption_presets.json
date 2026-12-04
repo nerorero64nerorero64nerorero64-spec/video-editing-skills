@@ -1,0 +1,62 @@
+{
+  "_note": "كل preset له مكوّن Remotion في 09_code/remotion/src/captions",
+  "pynkMono": {
+    "source": "@mr_pynk",
+    "font": "JetBrains Mono",
+    "size": 52,
+    "case": "lower",
+    "box": "rgba(0,0,0,0.72)",
+    "position": "bottom-center",
+    "words_per_view": 1,
+    "arabic_ok": false,
+    "why": "monospace غير مناسب للعربي"
+  },
+  "kevinSerif": {
+    "source": "@kevinqvd",
+    "font_body": "Inter 700 58px",
+    "font_emphasis": "Instrument Serif Italic 150px",
+    "accent": "#d9b77c",
+    "position": "top-left",
+    "words_per_view": "up to 6"
+  },
+  "arabicBilingual": {
+    "source": "@abdallah.khraisat",
+    "font_ar": "Cairo 800 96px",
+    "font_latin": "Instrument Serif Italic 110px",
+    "latin_color": "#2f6fde",
+    "position": "bottom-center",
+    "words_per_view": 1
+  },
+  "glowBig": {
+    "source": "@raw.to.reel",
+    "font": "Anton",
+    "size_max": 190,
+    "gradient": [
+      "#e8f7ff",
+      "#5ec8ff",
+      "#1f6fd6"
+    ],
+    "glow": "#5ec8ff",
+    "words_per_view": 1
+  },
+  "karaoke": {
+    "font": "Cairo 800 92px",
+    "active_box": "#f5d90a",
+    "active_text": "#111",
+    "words_per_view": 3,
+    "arabic_ok": true
+  },
+  "arabic_rules": {
+    "line_height": [
+      1.3,
+      1.4
+    ],
+    "weight": [
+      700,
+      800
+    ],
+    "animate": "whole words only",
+    "safe_bottom_pct": 15,
+    "ffmpeg_burn": "ass filter with shaping=complex + TTF fonts"
+  }
+}
