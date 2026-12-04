@@ -1,0 +1,19 @@
+{
+  "social_vertical": {
+    "size": [
+      1080,
+      1920
+    ],
+    "fps": 30,
+    "codec": "H.264 High",
+    "bitrate_mbps": [
+      10,
+      12
+    ],
+    "audio": "AAC 48kHz 192k stereo",
+    "loudness": -14,
+    "container": "mp4 +faststart",
+    "tool": "09_code/tools/export-social.sh",
+    "status": "tested"
+  }
+}

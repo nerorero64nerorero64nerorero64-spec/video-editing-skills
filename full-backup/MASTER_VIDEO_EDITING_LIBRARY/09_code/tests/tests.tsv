@@ -1,0 +1,24 @@
+info	معلومات الفيديو (مقاس، مدة، كوديك)	ffprobe -v error -show_entries format=duration:stream=codec_name,width,height,r_frame_rate -of compact a.mp4
+scenes	كشف أماكن القطع (Scene detection)	ffmpeg -hide_banner -i a.mp4 -vf "select='gt(scene,0.3)',showinfo" -an -f null - 2>&1 | grep -o 'pts_time:[0-9.]*'
+sheet	ورقة لقطات (Contact sheet) كل ثانية	ffmpeg -y -loglevel error -i a.mp4 -vf "fps=1,scale=216:384,tile=6x4" -frames:v 1 sheet.jpg
+loud	قياس الـLoudness	ffmpeg -hide_banner -i a.mp4 -af loudnorm=print_format=summary -vn -f null - 2>&1 | grep -E 'Input Integrated|Input True Peak'
+lut	تطبيق LUT	ffmpeg -y -loglevel error -i a.mp4 -vf "lut3d=LUTDIR/02-teal-orange.cube" -c:a copy lut.mp4
+speed2x	تسريع 2x (صورة وصوت)	ffmpeg -y -loglevel error -i a.mp4 -filter_complex "[0:v]setpts=PTS/2[v];[0:a]atempo=2[a]" -map "[v]" -map "[a]" fast.mp4
+slow05	تبطيء 0.5x مع توليد إطارات (minterpolate)	ffmpeg -y -loglevel error -t 2 -i a.mp4 -vf "setpts=2*PTS,minterpolate=fps=30:mi_mode=mci" -an slow.mp4
+freeze	Freeze frame: تجميد آخر إطار عند 2ث لمدة 1.5ث	ffmpeg -y -loglevel error -i a.mp4 -vf "trim=0:2,setpts=PTS-STARTPTS,tpad=stop_mode=clone:stop_duration=1.5" -an freeze.mp4
+grain	حبيبات فيلم (Film grain)	ffmpeg -y -loglevel error -t 3 -i a.mp4 -vf "noise=alls=12:allf=t+u" -an grain.mp4
+vignette	Vignette (تعتيم الأطراف)	ffmpeg -y -loglevel error -t 3 -i a.mp4 -vf "vignette=PI/4" -an vig.mp4
+zoompunch	Zoom punch-in 115% من الثانية 1	ffmpeg -y -loglevel error -t 3 -i a.mp4 -vf "scale=w='iw*if(gte(t,1),1.15,1)':h=-2:eval=frame,crop=1080:1920" -an zoom.mp4
+xfade_fade	انتقال Crossfade بين مقطعين	ffmpeg -y -loglevel error -t 4 -i a.mp4 -t 4 -i b.mp4 -filter_complex "[0:v][1:v]xfade=transition=fade:duration=0.5:offset=3.5[v]" -map "[v]" -an xf_fade.mp4
+xfade_slide	انتقال Slide (بديل Whip)	ffmpeg -y -loglevel error -t 4 -i a.mp4 -t 4 -i b.mp4 -filter_complex "[0:v][1:v]xfade=transition=slideleft:duration=0.25:offset=3.75[v]" -map "[v]" -an xf_slide.mp4
+xfade_circle	انتقال دائرة تنفتح	ffmpeg -y -loglevel error -t 4 -i a.mp4 -t 4 -i b.mp4 -filter_complex "[0:v][1:v]xfade=transition=circleopen:duration=0.5:offset=3.5[v]" -map "[v]" -an xf_circle.mp4
+xfade_flash	انتقال وميض أبيض (fadewhite)	ffmpeg -y -loglevel error -t 4 -i a.mp4 -t 4 -i b.mp4 -filter_complex "[0:v][1:v]xfade=transition=fadewhite:duration=0.4:offset=3.6[v]" -map "[v]" -an xf_flash.mp4
+jcut	J-cut: صوت المقطع الثاني يبدأ قبل صورته بـ0.7ث	ffmpeg -y -loglevel error -t 4 -i a.mp4 -t 4 -i b.mp4 -filter_complex "[0:v][1:v]concat=n=2:v=1:a=0[v];[0:a]atrim=0:3.3,afade=t=out:st=3.0:d=0.3[a0];[1:a]atrim=0:4.7,adelay=3300|3300[a1];[a0][a1]amix=inputs=2:normalize=0[a]" -map "[v]" -map "[a]" jcut.mp4
+lcut	L-cut: صوت المقطع الأول يستمر 0.7ث فوق صورة الثاني	ffmpeg -y -loglevel error -t 4 -i a.mp4 -t 4 -i b.mp4 -filter_complex "[0:v][1:v]concat=n=2:v=1:a=0[v];[0:a]apad=pad_dur=1,atrim=0:4.7,afade=t=out:st=4.4:d=0.3[a0];[1:a]atrim=0.7:4,adelay=4700|4700[a1];[a0][a1]amix=inputs=2:normalize=0[a]" -map "[v]" -map "[a]" lcut.mp4
+duck	Ducking: الموسيقى تنخفض تحت الكلام (sidechain)	ffmpeg -y -loglevel error -i a.mp4 -i SFXDIR/music-bed.wav -filter_complex "[1:a]volume=0.6[m];[0:a]asplit=2[v1][v2];[m][v1]sidechaincompress=threshold=0.03:ratio=8:attack=30:release=400[md];[v2][md]amix=inputs=2:normalize=0[a]" -map 0:v -map "[a]" -c:v copy -shortest duck.mp4
+sfx	إضافة مؤثر صوتي عند 2.5ث	ffmpeg -y -loglevel error -i a.mp4 -i SFXDIR/whoosh.wav -filter_complex "[1:a]adelay=2500|2500[s];[0:a][s]amix=inputs=2:normalize=0[a]" -map 0:v -map "[a]" -c:v copy sfx.mp4
+silence	كشف الوقفات (أطول من 0.4ث)	ffmpeg -hide_banner -i a.mp4 -af silencedetect=n=-35dB:d=0.4 -vn -f null - 2>&1 | grep -o 'silence_[a-z]*: [0-9.]*' | head -6
+burnsrt	حرق كابشن عربي من SRT (يتطلب shaping=complex وإلا تختفي حروف مثل ال و ج)	printf '1\n00:00:00,500 --> 00:00:02,500\nمرحبا بكم في المونتاج\n' > t.srt && ffmpeg -y -loglevel error -i t.srt t.ass && sed -i 's/^Style: Default,[^,]*,[0-9]*,\([^,]*\),\([^,]*\),\([^,]*\),\([^,]*\),0/Style: Default,Cairo,18,\1,\2,\3,\4,1/; s/,0,2,10,10,10,/,2,2,10,10,40,/' t.ass && ffmpeg -y -loglevel error -t 3 -i a.mp4 -vf "ass=t.ass:fontsdir=FONTDIR/ttf:shaping=complex" -an srt.mp4
+export	تصدير جاهز للسوشيال (سكربت)	bash TOOLDIR/export-social.sh a.mp4 exported.mp4
+voice	تنظيف الصوت + -14 LUFS (سكربت)	bash TOOLDIR/clean-voice.sh a.mp4 voice.mp4
+beats	كشف BPM والضربات (سكربت)	python3 -I TOOLDIR/beats.py SFXDIR/music-bed.wav --out beats.json

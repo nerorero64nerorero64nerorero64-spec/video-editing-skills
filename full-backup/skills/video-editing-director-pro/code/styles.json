@@ -1,0 +1,57 @@
+{
+  "from_my_uploads": [
+    "mr_pynk",
+    "abdallah_khraisat",
+    "raw_to_reel",
+    "kevinqvd",
+    "skill_stack_store"
+  ],
+  "schools_requested": [
+    "Apple",
+    "Netflix",
+    "Vox",
+    "Nike",
+    "Hormozi",
+    "Luxury ads",
+    "Medical",
+    "Real estate",
+    "Educational",
+    "Documentary",
+    "Arabic captions",
+    "MrBeast/retention",
+    "UGC review",
+    "Product ASMR",
+    "Travel/cinematic",
+    "Tech explainer (screen)",
+    "Fashion",
+    "Food",
+    "Fitness/sports",
+    "Corporate/B2B"
+  ],
+  "status": "5 ستايلات من رفعيات صاحب المشروع + 12 مرجع ويب شوهدت فعلياً عبر المتصفح المدمج في جهازه (11_references/web). المدارس: 1 من 5 لكل من Apple/Nike/Netflix/Vox/MrBeast/Luxury؛ الباقي قادم.",
+  "web_references_watched": [
+    "apple_step_into_the_light",
+    "short_3transitions_sfx",
+    "short_match_cuts",
+    "short_seamless_transitions",
+    "tiktok_brancmotion_oneTake_overlays",
+    "tiktok_1maro_motion_arabic_editor_promo",
+    "tiktok_1maro_motion_arabic_lyrics_glow",
+    "nike_so_win_superbowl2025",
+    "netflix_the_take_teaser",
+    "vox_explainer_latino_ice",
+    "mrbeast_short_guess_the_weight",
+    "luxury_bleu_de_chanel_2018"
+  ],
+  "schools_coverage": {
+    "Apple": 1,
+    "Nike": 1,
+    "Netflix": 1,
+    "Vox": 1,
+    "MrBeast/retention": 1,
+    "Luxury ads": 1,
+    "Arabic captions": 2,
+    "Transitions/short-form": 3,
+    "Educational/talking-head": 1
+  }
+}

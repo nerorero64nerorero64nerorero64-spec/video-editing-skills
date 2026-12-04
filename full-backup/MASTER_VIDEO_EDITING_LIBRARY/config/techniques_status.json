@@ -1,0 +1,142 @@
+[
+  {
+    "technique": "Speed Ramping",
+    "status": "tested",
+    "where": "Remotion SpeedRamp + ffmpeg setpts"
+  },
+  {
+    "technique": "Match Cuts",
+    "status": "not_built",
+    "where": ""
+  },
+  {
+    "technique": "J-Cuts",
+    "status": "tested",
+    "where": "COMMANDS.md jcut"
+  },
+  {
+    "technique": "L-Cuts",
+    "status": "tested",
+    "where": "COMMANDS.md lcut"
+  },
+  {
+    "technique": "Masking",
+    "status": "partial",
+    "where": "CSS mask in SplitScreen blur; لا يوجد قص شخص"
+  },
+  {
+    "technique": "Rotoscoping",
+    "status": "not_built",
+    "where": "يحتاج نموذج فصل الشخص (segmentation)"
+  },
+  {
+    "technique": "Motion Tracking",
+    "status": "not_built",
+    "where": ""
+  },
+  {
+    "technique": "Camera Tracking",
+    "status": "not_built",
+    "where": ""
+  },
+  {
+    "technique": "Parallax",
+    "status": "tested",
+    "where": "Motion.tsx Parallax"
+  },
+  {
+    "technique": "2.5D Animation",
+    "status": "partial",
+    "where": "Card3D"
+  },
+  {
+    "technique": "Kinetic Typography",
+    "status": "tested",
+    "where": "Kinetic.tsx"
+  },
+  {
+    "technique": "Motion Blur",
+    "status": "partial",
+    "where": "WhipIn blur؛ @remotion/motion-blur غير مستخدم بعد"
+  },
+  {
+    "technique": "Graph Editor",
+    "status": "documented",
+    "where": "13-motion-graphics.md"
+  },
+  {
+    "technique": "Bezier Curves",
+    "status": "tested",
+    "where": "EASE"
+  },
+  {
+    "technique": "Easing",
+    "status": "tested",
+    "where": "EASE"
+  },
+  {
+    "technique": "Spring Animation",
+    "status": "tested",
+    "where": "spring()"
+  },
+  {
+    "technique": "Glitch Effects",
+    "status": "tested",
+    "where": "Glitch"
+  },
+  {
+    "technique": "Light Leaks",
+    "status": "partial",
+    "where": "FlashTransition؛ لا يوجد light leak عضوي"
+  },
+  {
+    "technique": "Film Grain",
+    "status": "tested",
+    "where": "ffmpeg noise + ColorGrade grain"
+  },
+  {
+    "technique": "Color Grading",
+    "status": "tested",
+    "where": "5 LUTs + ColorGrade"
+  },
+  {
+    "technique": "Sound Design",
+    "status": "tested",
+    "where": "Sfx + 05_audio/sfx"
+  },
+  {
+    "technique": "Audio Ducking",
+    "status": "tested",
+    "where": "MusicBed + ffmpeg sidechaincompress"
+  },
+  {
+    "technique": "Beat Sync",
+    "status": "tested",
+    "where": "beats.py + Beat.tsx"
+  },
+  {
+    "technique": "Seamless Transitions",
+    "status": "partial",
+    "where": "whip/flash/glitch؛ لا يوجد انتقال بالحركة الحقيقية"
+  },
+  {
+    "technique": "Freeze Frame",
+    "status": "tested",
+    "where": "ffmpeg tpad"
+  },
+  {
+    "technique": "Object Reveal",
+    "status": "not_built",
+    "where": ""
+  },
+  {
+    "technique": "Text Behind Subject",
+    "status": "not_built",
+    "where": "يحتاج فصل الشخص"
+  },
+  {
+    "technique": "3D Camera Movement",
+    "status": "partial",
+    "where": "Card3D perspective فقط"
+  }
+]
